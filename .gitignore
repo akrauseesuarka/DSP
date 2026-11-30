@@ -1,0 +1,6 @@
+venv/
+data/
+HASYv2/
+*.pth
+.DS_Store
+__pycache__/
