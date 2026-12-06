@@ -125,7 +125,7 @@ print(f"Loaded {len(traindata)} samples. Next step is training")
 model.train()
 
 #cc!
-for epoch in range(1):
+for epoch in range(10):
     for batchinddex, (images, labels) in enumerate(trainedbatchloads):
         optimizer.zero_grad()
         outputs= model(images)
