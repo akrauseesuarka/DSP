@@ -1,16 +1,38 @@
-For final project submission, please do the following. You are submitting your code and your website as your final report.
+# Handwritten math -> LaTeX (EECS 351 final project)
 
-1) Zip up all your code and data. Include a README that points out some small Matlab or python file that we could run just to see a
-   very basic version of your project output or some piece of it. I will use this to get an idea of what you actually did in your code.
+Takes a photo/scan of handwritten equations and produces a compilable `output.tex`.
+Pipeline: 2D FFT + Gaussian low-pass flattening + Otsu -> contour segmentation -> CNN symbol classifier -> spatial rules (fractions, exponents, subscripts, integral limits) -> LaTeX.
 
-2) If your data is very large, let me know in the README file and include only a small portion. If you got your data from elsewhere,
-   in addition to this add to the README where you got the data (URL, person, etc).
+## Quickest thing to run (30 seconds, no model, no PyTorch)
+    pip install opencv-python numpy
+    python demo.py handwrittenequations.png
+Writes `demo_fft_spectrum.png`, `demo_binarized.png`, `demo_boxes.png` (the signal-processing front end and the symbol boxes).
 
-3) Upload this Zip file for submission here on canvas and share your website URL in the comments of your submission.
+## Full pipeline (needs the trained weights included in this zip)
+    pip install "numpy<2" "scipy<1.14" "scikit-image<0.25" "opencv-python<4.12" torch torchvision pandas pillow
+    python segmentation.py handwrittenequations.png   #output.tex, colorcopywithbox.png, debug/ crops
+    python compare.py                                 #scores output.tex against expected.tex
 
-4)The website should have a landing page that is a good broad overview of your problem, so that the rest of the world (not just me)
-     can quickly understand what you wanted to do. Then there should be other pages/links to parts of the same page/etc that dive into
-     each area so that I can see what you did and grade you on it. The MOST IMPORTANT THING is to make sure it's clear what you did, how
-     the results came out, how you interpret those results, what you learned, and what three or more DSP-course tools and one or more
-     non-course tool you used. I cannot know what you did unless you share it somewhere on the site. Please look at old websites
-     (see the early post in Piazza for previous class's sites) to get an idea of what works. And post on Piazza if you have any questions!
+## Retraining (optional, slow the first time)
+    python samples.py handwrittenequations.png truth.txt   #turns my handwriting into labeled samples (samples/)
+    python samplesp.py handwrittenequationsprof.png truthprof.txt   #turns Professor Ali's handwriting into labeled samples (samplesp/)
+    python samplesi.py handwrittenequationsia.png truthia.txt   #turns IA Matthew's handwriting into labeled samples (samplesi/)
+    python training.py    ######BIG WARNING: if you choose to run this it will take a significant amount of time     #EMNIST + HASYv2 + samples -> cnn_model.pth, classes.json
+
+## Files
+- `common.py` CNN, glyph normalization (`to_mnist_style`) shared by training and inference
+- `training.py` dataset prep (cached), augmentation, training loop with held-out validation
+- `segmentation.py` binarization, symbol boxes, merging/splitting, CNN inference, LaTeX layout rules
+- `samples.py` (= collect_samples.py) labels crops of my own handwriting; `compare.py` scores the result
+- `cnn_model.pth`, `classes.json` trained weights and class->LaTeX table; `samples/` my labeled handwriting
+- `truth.txt`, `expected.tex` labels and target LaTeX for the test page
+
+## Data
+- EMNIST (balanced, 112,800 train images): Cohen et al., 2017, https://arxiv.org/abs/1702.05373 (downloaded automatically by torchvision; not included, too large)
+- HASYv2 (handwritten math symbols): Thoma, 2017, https://arxiv.org/abs/1701.08380 , https://github.com/MartinThoma/HASY (full set is >100 MB; `data_sample/` has one image per class)
+- Our own handwriting: `samples/` and `handwrittenequations.png` 
+- Professor Ali's handwriting: `samplesp/` and `handwrittenequationsprof.png`
+- IA Matthew's handwriting: `samplesi/` and `handwrittenequationsprof.png`
+
+## Note
+The FFT spectrum is computed to inspect the page's frequency content; it is not used in any later decision.
