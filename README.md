@@ -34,7 +34,7 @@ Writes `demo_fft_spectrum.png`, `demo_binarized.png`, `demo_boxes.png` (the sign
 - HASYv2 (handwritten math symbols): Thoma, 2017, https://arxiv.org/abs/1701.08380 , https://github.com/MartinThoma/HASY (full set is >100 MB; `data_sample/` has one image per class)
 - Our own handwriting: `samples/` and `handwrittenequations.png` 
 - Professor Ali's handwriting: `samplesp/` and `handwrittenequationsprof.png`
-- IA Matthew's handwriting: `samplesi/` and `handwrittenequationsprof.png`
+- IA Matthew's handwriting: `samplesi/` and `handwrittenequationsia.png`
 
 ## Note
-The FFT spectrum is computed to inspect the page's frequency content; it is not used in any later decision.
+The FFT spectrum is computed to inspect the page's frequency content.
