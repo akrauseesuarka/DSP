@@ -1,6 +1,6 @@
 # Handwritten math -> LaTeX (EECS 351 final project)
 
-Takes a photo/scan of handwritten equations and produces a compilable `output.tex`.
+Takes a image or PDF of handwritten equations and produces a compilable `output.tex`.
 Pipeline: 2D FFT + Gaussian low-pass flattening + Otsu -> contour segmentation -> CNN symbol classifier -> spatial rules (fractions, exponents, subscripts, integral limits) -> LaTeX.
 
 ## Quickest thing to run (30 seconds, no model, no PyTorch)
@@ -17,7 +17,9 @@ Writes `demo_fft_spectrum.png`, `demo_binarized.png`, `demo_boxes.png` (the sign
     python samples.py handwrittenequations.png truth.txt   #turns my handwriting into labeled samples (samples/)
     python samplesp.py handwrittenequationsprof.png truthprof.txt   #turns Professor Ali's handwriting into labeled samples (samplesp/)
     python samplesi.py handwrittenequationsia.png truthia.txt   #turns IA Matthew's handwriting into labeled samples (samplesi/)
-    python training.py    ######BIG WARNING: if you choose to run this it will take a significant amount of time     #EMNIST + HASYv2 + samples -> cnn_model.pth, classes.json
+    
+    ######BIG WARNING: if you choose to run this it will take a significant amount of time     
+    python training.py    #EMNIST + HASYv2 + samples -> cnn_model.pth, classes.json
 
 ## Files
 - `common.py` CNN, glyph normalization (`to_mnist_style`) shared by training and inference
