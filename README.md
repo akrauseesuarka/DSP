@@ -49,6 +49,7 @@ python training.py    #EMNIST + HASYv2 + samples -> cnn_model.pth, classes.json
 - Held-out accuracy of the CNN on EMNIST + HASYv2: <fill in from the last epoch line of training.py>
 - Token accuracy on our test page: <fill in from compare.py>; on a page by a different writer: <fill in>
 - Layout rules (fractions, exponents, subscripts, limits) were correct on all lines of our test page.
+- Overleaf link to results: https://www.overleaf.com/project/6b15c60b6791b95181614912/share#67d7d89508821a3533eaf06b7f9993c5ff3040966a5d9fa8
 
 ## Files
 - `common.py` CNN, glyph normalization (`to_mnist_style`) shared by training and inference
