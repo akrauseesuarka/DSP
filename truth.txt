@@ -1,0 +1,4 @@
+- a c + b - 1 + 2 2 0 - 1 4 0 - 3 2 - 2 3
+x 2 + y 2 x 2 ( x ) 2 ( x 2 )
+a 1 a 1 , z a y a x
+\int x 2 d x \int - \infty \infty x _

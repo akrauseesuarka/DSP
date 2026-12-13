@@ -1,0 +1,5 @@
+
+Truth prof
+ · TXT
+| x [ n ] | \leq c
+| y [ n ] | = | x [ n ] u [ _ n + 2 ] |

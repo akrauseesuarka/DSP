@@ -1,0 +1,25 @@
+{
+ "token_accuracy": 0.5,
+ "token_error_rate": 0.75,
+ "symbol_accuracy": 0.5,
+ "structure_accuracy": 0.0,
+ "lines_exact": 0,
+ "lines_total": 1,
+ "errors": [
+  {
+   "after": "\\leq",
+   "expected": "|",
+   "got": "1"
+  },
+  {
+   "after": "[ n ]",
+   "expected": "|",
+   "got": "1 , 2 z c _ -"
+  },
+  {
+   "after": "] | \\cdot",
+   "expected": "1 = C ,",
+   "got": ""
+  }
+ ]
+}
