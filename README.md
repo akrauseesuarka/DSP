@@ -67,5 +67,6 @@ python training.py    #EMNIST + HASYv2 + samples -> cnn_model.pth, classes.json
 - IA Matthew's handwriting: `samplesi/` and `handwrittenequationsia.png`
 
 ## Notes and known limitations
-- The FFT spectrum is computed to inspect the page's frequency content; it is not used in any later decision.
-- One writer dominates the training samples; touching characters can still merge; square roots, plus-minus and division signs have no layout rule; accuracy on unseen handwriting is much lower than on the page used for labeling.
+- The FFT spectrum is computed to inspect the page's frequency content, usually there is not much noise to remove.
+- Focused on math symbols and numbers. Written words tend to have more individual character, more connectivity and unique ways of writing the same letter etc., as opposed to numbers.
+- One writer dominates the training samples; touching characters can still merge, although we tried to mitigate this by cutting the bigger blocks up; square roots, plus-minus and division signs have no layout rule; accuracy on unseen handwriting is much lower.
